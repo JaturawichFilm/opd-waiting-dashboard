@@ -221,8 +221,8 @@ let CFGW=['bkkwellness','telemed'];
 const norm=s=>String(s==null?'':s).toLowerCase().trim(),nameEx=s=>{const t=String(s==null?'':s).toLowerCase().replace(/\s+/g,'');return CFGW.some(w=>w&&t.includes(w))};
 const fill=(id,vals,keep)=>{const el=$(id);el.innerHTML='<option value="">ทั้งหมด</option>'+vals.map(x=>`<option>${x}</option>`).join('');el.value=vals.includes(keep)?keep:''};
 function rebuild(){
- const dates=Object.keys(docs).sort(),hs=new Set(),hc={};ROWS=[];
- for(const d of dates)for(const rw of (docs[d].rows||[])){const [h,c,l,iv,hist]=rw.length>=5?rw:[rw[0],rw[1],rw[2],null,rw[3]];if(nameEx(c))continue;hs.add(h);(hc[h]||(hc[h]=new Set())).add(c);ROWS.push([h,c,l,d,hist,iv,rw[5]||null,rw[6]||''])}
+ const dates=Object.keys(docs).sort(),hs=new Set(),hc={},dayN={};ROWS=[];
+ for(const d of dates){let dn=0;for(const rw of (docs[d].rows||[])){const [h,c,l,iv,hist]=rw.length>=5?rw:[rw[0],rw[1],rw[2],null,rw[3]];const lc=String(rw[6]||'').trim();if(nameEx(c)||(lc&&EXC[h]&&EXC[h].has(lc)))continue;hs.add(h);(hc[h]||(hc[h]=new Set())).add(c);ROWS.push([h,c,l,d,hist,iv,rw[5]||null,lc]);for(const [,x] of (hist||[]))dn+=x}dayN[d]=dn}
  const hq=norm($('fhq').value),cq=norm($('fcq').value);
  fill('fh',[...hs].filter(x=>!hq||norm(x).includes(hq)).sort((a,b)=>a.localeCompare(b,'th')),$('fh').value);
  const fhv=$('fh').value,cs=new Set();for(const h in hc)if(fhv?h===fhv:(!hq||norm(h).includes(hq)))hc[h].forEach(x=>cs.add(x));
@@ -244,7 +244,7 @@ function rebuild(){
   $('d1').min=$('d2').min=a;$('d1').max=$('d2').max=b;
   if(!touched||!$('d1').value||$('d1').value>b||$('d2').value<a){$('d1').value=a;$('d2').value=b}}
  else{$('d1').value=$('d2').value='';$('d1').min=$('d2').min=$('d1').max=$('d2').max=''}
- $('dl').innerHTML=dates.map(d=>`<tr><td>${d}</td><td>${nf.format(docs[d].n||0)}</td><td><button type="button" data-d="${d}">ลบ</button></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีข้อมูล</td></tr>';
+ $('dl').innerHTML=dates.map(d=>`<tr><td>${d}</td><td>${nf.format(dayN[d]||0)}</td><td><button type="button" data-d="${d}">ลบ</button></td></tr>`).join('')||'<tr><td colspan="3">ยังไม่มีข้อมูล</td></tr>';
 }
 const DAY=86400000,tms=s=>Date.parse(s+'T00:00:00Z');
 const wkStart=d=>{const t=tms(d),g=new Date(t).getUTCDay();return new Date(t-((g+1)%7)*DAY).toISOString().slice(0,10)};
@@ -500,7 +500,7 @@ $('cfgs').onclick=async()=>{
  EXC=E;setCfgWords(words);renderCfg();rebuild();render();
  if(!DBH){$('cfgm').textContent='ใช้เงื่อนไขนี้ในหน้านี้ แต่ยังบันทึกลงฐานข้อมูลไม่ได้ (ไม่ได้เชื่อมต่อ)';return}
  $('cfgs').disabled=true;
- try{await DBH.saveConfig({hosp,words,updated:new Date().toISOString()});$('cfgm').textContent='บันทึกเงื่อนไขลง MySQL แล้ว · มีผลกับไฟล์ที่นำเข้าต่อจากนี้ (คำในชื่อคลินิกมีผลกับข้อมูลเดิมด้วย)'}catch(e){$('cfgm').textContent='บันทึกไม่สำเร็จ: '+(e&&e.message||e)}
+ try{await DBH.saveConfig({hosp,words,updated:new Date().toISOString()});$('cfgm').textContent='บันทึกเงื่อนไขแล้ว · อัปเดตข้อมูลบน Dashboard ทันที (หากต้องการดึงข้อมูลเก่าของรหัสที่เคยตัดออกกลับมา ให้อัปโหลดไฟล์ช่วงนั้นใหม่)'}catch(e){$('cfgm').textContent='บันทึกไม่สำเร็จ: '+(e&&e.message||e)}
  $('cfgs').disabled=false};
 renderCfg();
 
