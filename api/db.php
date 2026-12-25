@@ -58,6 +58,10 @@ function read_json_body(): array {
 }
 
 function is_https_request(): bool {
+    $cfg = app_config();
+    if (array_key_exists('cookie_secure', $cfg) && $cfg['cookie_secure'] !== null && $cfg['cookie_secure'] !== 'auto') {
+        return (bool) $cfg['cookie_secure'];
+    }
     if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
         return true;
     }
@@ -95,20 +99,27 @@ function verify_admin_password($input): bool {
     return hash_equals(hash('sha256', $expected), hash('sha256', $input));
 }
 
-function set_admin_cookie(): void {
+function create_admin_token(): string {
     $ttl = (int) (app_config()['session_ttl'] ?? 43200);
     $payload = b64url_encode(json_encode([
         'role' => 'admin',
         'exp' => time() + $ttl,
     ]));
     $sig = b64url_encode(hash_hmac('sha256', $payload, auth_secret(), true));
-    setcookie(ADMIN_COOKIE_NAME, $payload . '.' . $sig, [
+    return $payload . '.' . $sig;
+}
+
+function set_admin_cookie(?string $token = null): string {
+    $ttl = (int) (app_config()['session_ttl'] ?? 43200);
+    $tok = $token ?: create_admin_token();
+    setcookie(ADMIN_COOKIE_NAME, $tok, [
         'expires' => time() + $ttl,
         'path' => '/',
         'secure' => is_https_request(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+    return $tok;
 }
 
 function clear_admin_cookie(): void {
@@ -121,10 +132,33 @@ function clear_admin_cookie(): void {
     ]);
 }
 
+function extract_admin_token(): string {
+    $cookieTok = $_COOKIE[ADMIN_COOKIE_NAME] ?? '';
+    if (is_string($cookieTok) && $cookieTok !== '') {
+        return $cookieTok;
+    }
+    $hdrTok = $_SERVER['HTTP_X_ADMIN_TOKEN'] ?? '';
+    if (is_string($hdrTok) && trim($hdrTok) !== '') {
+        return trim($hdrTok);
+    }
+    if (function_exists('getallheaders')) {
+        foreach (getallheaders() as $k => $v) {
+            if (strtolower((string) $k) === 'x-admin-token' && trim((string) $v) !== '') {
+                return trim((string) $v);
+            }
+        }
+    }
+    $auth = $_SERVER['HTTP_AUTHORIZATION'] ?? ($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+    if (is_string($auth) && preg_match('/^Bearer\s+(.+)$/i', trim($auth), $m)) {
+        return trim($m[1]);
+    }
+    return '';
+}
+
 function is_admin_request(): bool {
     $secret = auth_secret();
-    $token = $_COOKIE[ADMIN_COOKIE_NAME] ?? '';
-    if ($secret === '' || !is_string($token) || $token === '') {
+    $token = extract_admin_token();
+    if ($secret === '' || $token === '') {
         return false;
     }
     $parts = explode('.', $token);
@@ -162,11 +196,15 @@ function get_pdo(): PDO {
         (int) $cfg['db_port'],
         $cfg['db_name']
     );
-    $pdo = new PDO($dsn, (string) $cfg['db_user'], (string) $cfg['db_pass'], [
+    $pdoOpts = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
+    ];
+    if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT') && empty($cfg['db_ssl_verify'])) {
+        $pdoOpts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    }
+    $pdo = new PDO($dsn, (string) $cfg['db_user'], (string) $cfg['db_pass'], $pdoOpts);
     $pdo->exec('
         CREATE TABLE IF NOT EXISTS `dashboard_daily` (
             `service_date` DATE NOT NULL,

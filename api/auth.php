@@ -20,8 +20,8 @@ try {
         if (!verify_admin_password($body['password'] ?? null)) {
             send_json(401, ['error' => 'รหัสผ่านผู้ดูแลไม่ถูกต้อง']);
         }
-        set_admin_cookie();
-        send_json(200, ['ok' => true, 'authenticated' => true]);
+        $token = set_admin_cookie();
+        send_json(200, ['ok' => true, 'authenticated' => true, 'token' => $token]);
     }
 
     if ($method === 'DELETE') {
