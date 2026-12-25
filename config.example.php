@@ -28,4 +28,11 @@ return [
 
     // อายุการล็อกอินผู้ดูแล (วินาที) ค่าเริ่มต้น 12 ชั่วโมง
     'session_ttl' => 43200,
+
+    // รองรับการใช้งานแบบไม่มี SSL (http://) — ตั้งเป็น false เพื่อไม่บังคับ HTTPS Cookie
+    // (หากเว็บใช้ https:// เท่านั้น สามารถเปลี่ยนเป็น true หรือ 'auto' ได้)
+    'cookie_secure' => false,
+
+    // ไม่บังคับตรวจ SSL Certificate ของ MySQL (รองรับ MySQL ที่ไม่มี SSL)
+    'db_ssl_verify' => false,
 ];

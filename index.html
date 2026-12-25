@@ -332,15 +332,20 @@ const updateStatus=()=>{
 render();
 
 /* ---- MySQL API adapter ---- */
+const TOK_KEY='opd_dash_admin_tok';
+const getTok=()=>{try{return sessionStorage.getItem(TOK_KEY)||''}catch{return ''}};
+const setTok=t=>{try{if(t)sessionStorage.setItem(TOK_KEY,t);else sessionStorage.removeItem(TOK_KEY)}catch{}};
 async function apiReq(url,opts){
- const res=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts&&opts.headers||{})},...opts});
+ const tok=getTok();
+ const hdrs={'Content-Type':'application/json',...(tok?{'X-Admin-Token':tok}:{}),...(opts&&opts.headers||{})};
+ const res=await fetch(url,{credentials:'same-origin',...opts,headers:hdrs});
  let data={};
  try{data=await res.json()}catch{}
  if(!res.ok){
   const err=new Error(data.error||`HTTP ${res.status}`);
   err.status=res.status;
   err.code=data.code||res.status;
-  if(res.status===401)setAdminState(false);
+  if(res.status===401){setTok('');setAdminState(false)}
   throw err;
  }
  return data;
@@ -441,6 +446,7 @@ function closeLogin(){$('loginDlg').hidden=true}
 $('btnAdm').onclick=async()=>{
  if(isAdmin){
   try{await apiReq('api/auth.php?_method=DELETE',{method:'POST'})}catch{}
+  setTok('');
   setAdminState(false);
   return;
  }
@@ -454,7 +460,8 @@ $('loginForm').onsubmit=async e=>{
  $('loginErr').textContent='';
  $('btnLoginSubmit').disabled=true;
  try{
-  await apiReq('api/auth.php',{method:'POST',body:JSON.stringify({password:$('admPw').value})});
+  const r=await apiReq('api/auth.php',{method:'POST',body:JSON.stringify({password:$('admPw').value})});
+  if(r&&r.token)setTok(r.token);
   setAdminState(true);
   closeLogin();
   if(!DBH)await loadDatabase();else await loadUploads();
