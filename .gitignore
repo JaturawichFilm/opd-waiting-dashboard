@@ -1,0 +1,16 @@
+# ห้ามอัปไฟล์ตั้งค่าที่มีรหัสผ่านจริงขึ้น GitHub Public!
+config.php
+
+# ห้ามอัปไฟล์ข้อมูลผู้ป่วยหรือไฟล์สำรองขึ้น GitHub!
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*-backup*.json
+claude-dashboard-backup.json
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db

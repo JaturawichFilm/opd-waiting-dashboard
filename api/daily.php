@@ -3,12 +3,21 @@ require_once __DIR__ . '/db.php';
 
 const MAX_DAY_BYTES = 3145728; // 3 MB
 
+function resolve_daily_table(): string {
+    $scope = strtolower(trim((string) ($_GET['scope'] ?? '')));
+    if ($scope === 'all' || $scope === 'early' || $scope === 'include_early') {
+        return 'dashboard_daily_all';
+    }
+    return 'dashboard_daily';
+}
+
 try {
     $method = request_method();
     $pdo = get_pdo();
+    $table = resolve_daily_table();
 
     if ($method === 'GET') {
-        $stmt = $pdo->query('SELECT service_date, total_count, rows_json FROM dashboard_daily ORDER BY service_date ASC');
+        $stmt = $pdo->query("SELECT service_date, total_count, rows_json FROM `{$table}` ORDER BY service_date ASC");
         $docs = [];
         while ($r = $stmt->fetch()) {
             $d = substr((string) $r['service_date'], 0, 10);
@@ -19,7 +28,7 @@ try {
                 'rows' => is_array($parsed) ? $parsed : [],
             ];
         }
-        send_json(200, ['docs' => (object) $docs]);
+        send_json(200, ['docs' => (object) $docs, 'scope' => $table === 'dashboard_daily_all' ? 'all' : 'default']);
     }
 
     if (!is_admin_request()) {
@@ -42,27 +51,27 @@ try {
         }
 
         $stmt = $pdo->prepare(
-            'INSERT INTO dashboard_daily (service_date, total_count, rows_json)
+            "INSERT INTO `{$table}` (service_date, total_count, rows_json)
              VALUES (:d, :n, :rows)
              ON DUPLICATE KEY UPDATE
                total_count = VALUES(total_count),
-               rows_json = VALUES(rows_json)'
+               rows_json = VALUES(rows_json)"
         );
         $stmt->execute([':d' => $date, ':n' => $n, ':rows' => $rowsJson]);
-        send_json(200, ['ok' => true, 'date' => $date, 'n' => $n]);
+        send_json(200, ['ok' => true, 'date' => $date, 'n' => $n, 'scope' => $table === 'dashboard_daily_all' ? 'all' : 'default']);
     }
 
     if ($method === 'DELETE') {
         $all = $_GET['all'] ?? '';
         if ($all === '1' || $all === 'true') {
-            $pdo->exec('DELETE FROM dashboard_daily');
+            $pdo->exec("DELETE FROM `{$table}`");
             send_json(200, ['ok' => true, 'deletedAll' => true]);
         }
         $date = isset($_GET['date']) ? trim((string) $_GET['date']) : '';
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
             send_json(400, ['error' => 'กรุณาระบุวันที่ที่ต้องการลบ (YYYY-MM-DD)']);
         }
-        $stmt = $pdo->prepare('DELETE FROM dashboard_daily WHERE service_date = :d');
+        $stmt = $pdo->prepare("DELETE FROM `{$table}` WHERE service_date = :d");
         $stmt->execute([':d' => $date]);
         send_json(200, ['ok' => true, 'date' => $date]);
     }

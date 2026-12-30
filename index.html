@@ -12,30 +12,37 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1917;--card:#252320;--tx:#efece7;--mu:#a29d95;--bd:#3a3732;--k1:#5d6650;--k2:#55534f;--k3:#6e6335;--bar1:#c39a78;--bar2:#8f9a78;--dot:#e8745c;--row:#2b2926}}
 :root[data-theme="dark"]{--bg:#1a1917;--card:#252320;--tx:#efece7;--mu:#a29d95;--bd:#3a3732;--k1:#5d6650;--k2:#55534f;--k3:#6e6335;--bar1:#c39a78;--bar2:#8f9a78;--dot:#e8745c;--row:#2b2926}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:13px}
-.wrap{max-width:1400px;margin:0 auto;padding:16px}
-.topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
-.topbar button{font:inherit;font-size:12px;padding:4px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}
-.topbar button.on{background:var(--k1);font-weight:700}
-h1{text-align:center;font-size:clamp(16px,2.1vw,22px);margin:4px 0 12px;line-height:1.3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:13px;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:1400px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer;transition:background .15s;min-height:34px}
+.tabs button.on{background:var(--k1);font-weight:700;border-color:var(--tx)}
+.topact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.topbar .topact button{font:inherit;font-size:12px;padding:5px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer;min-height:34px}
+.topbar .topact button.on{background:var(--k1);font-weight:700}
+.vtag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--k3);color:var(--tx);margin-top:4px;max-width:100%}
+h1{text-align:center;font-size:clamp(16px,2.1vw,22px);margin:4px 0 12px;line-height:1.35}
 .top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:14px}
-.f{display:flex;flex-direction:column;gap:4px;font-weight:700}
-.f select,.f input{font:inherit;font-weight:400;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);min-width:150px}
+.f{display:flex;flex-direction:column;gap:4px;font-weight:700;min-width:0}
+.f select,.f input{font:inherit;font-weight:400;padding:5px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);min-width:150px;max-width:100%}
+.drng{display:flex;gap:6px}.drng input{min-width:130px;flex:1}
 .lab{display:flex;flex-direction:column;gap:6px}
-.lab button{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}
+.lab button{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer;min-height:34px}
 .lab button.on{background:var(--k1);font-weight:700}
 .note{flex:1;min-width:260px;font-size:11.5px;color:var(--mu);line-height:1.5}.note b{color:var(--tx);font-size:15px;display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;min-width:0}
 .sub{font-size:15px;font-weight:700;margin:0 0 8px}
-.kpis{display:grid;grid-template-columns:1.1fr 1.6fr 1.2fr;gap:10px;margin-bottom:14px}
-.k{border-radius:8px;overflow:hidden;border:1px solid var(--bd);background:var(--card)}
-.k .h{padding:5px 8px;text-align:center;font-weight:700;font-size:12px}
-.k .v{font-size:clamp(20px,2.5vw,30px);font-weight:600;text-align:center;padding:10px 4px}
-.k .two{display:grid;grid-template-columns:1fr 1fr}.k .two div{text-align:center;padding:8px 2px}.k .two small{display:block;font-size:11px}.k .two .v{padding:4px}
+.kpis{display:grid;grid-template-columns:1.05fr 1.4fr 1.35fr;gap:10px;margin-bottom:14px}
+.k{border-radius:8px;overflow:hidden;border:1px solid var(--bd);background:var(--card);display:flex;flex-direction:column;min-width:0}
+.k .h{padding:6px 8px;text-align:center;font-weight:700;font-size:12px;line-height:1.3;min-height:32px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.k .v{font-size:clamp(20px,2.2vw,28px);font-weight:600;text-align:center;font-variant-numeric:tabular-nums;line-height:1.2}
+.k>.v{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 6px}
+.k .two{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6px 4px}.k .two div{text-align:center;padding:4px 2px}.k .two small{display:block;font-size:11px;color:var(--mu);margin-bottom:2px}.k .two .v{padding:2px 0}
 .k1 .h{background:var(--k1)}.k2 .h{background:var(--k2)}.k3 .h{background:var(--k3)}
-.tw{overflow-x:auto}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{font-weight:700;padding:8px 6px;border-bottom:2px solid var(--tx);text-align:center;font-size:11px}
 td{padding:5px;text-align:center;border-bottom:1px solid var(--bd)}td:first-child,th:first-child{text-align:left}
@@ -44,13 +51,14 @@ tfoot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;backgrou
 .pill{display:inline-block;min-width:58px;padding:1px 6px;border-radius:4px}
 .pb{position:relative;min-width:160px;height:24px;background:var(--row);border-radius:4px;overflow:hidden}.pb i{position:absolute;inset:0 auto 0 0;background:var(--k1)}.pb span{position:relative;font-weight:600;line-height:24px}
 .cw{position:relative;height:420px}
-.foot{font-size:11px;color:var(--mu);margin-top:10px;text-align:center}
+.cw-ov{height:300px;margin-bottom:12px}
+.foot{font-size:11px;color:var(--mu);margin-top:10px;text-align:center;line-height:1.5}
 [hidden]{display:none!important}
-.st{font-size:11.5px;color:var(--mu);text-align:center;margin:-6px 0 10px;min-height:18px}
+.st{font-size:11.5px;color:var(--mu);text-align:center;margin:-6px 0 10px;min-height:18px;line-height:1.45}
 .adm{margin-top:14px}.ar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.adm button,.adm select,.adm input[type=file]{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
-.adm button{cursor:pointer}.adm button.pri{background:var(--k1);font-weight:700}.adm button:disabled{opacity:.5;cursor:default}
-.pv{font-size:12px;line-height:1.6;margin:6px 0}.md label{margin-right:14px;cursor:pointer}.err{color:var(--dot);font-weight:700}
+.adm button,.adm select,.adm input[type=file]{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);max-width:100%}
+.adm button{cursor:pointer;min-height:34px}.adm button.pri{background:var(--k1);font-weight:700}.adm button:disabled{opacity:.5;cursor:default}
+.pv{font-size:12px;line-height:1.6;margin:6px 0;word-break:break-word}.md label{margin-right:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.err{color:var(--dot);font-weight:700}
 .adm table td,.adm table th{font-size:11.5px}
 .wn{font-size:11.5px;color:var(--mu);margin:0 0 10px;line-height:1.6}
 .cfg{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--bd)}.cfg .cr{display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:10px;margin-bottom:10px;align-items:stretch}
@@ -58,30 +66,80 @@ tfoot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;backgrou
 .cfg .lb input{width:100%;border:none;background:transparent;font:inherit;color:var(--tx);outline:none}
 .cfg textarea{width:100%;box-sizing:border-box;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;line-height:1.65;color:var(--tx);background:var(--row);resize:vertical;min-height:84px;overflow-y:hidden}
 .cfg .ch{margin:10px 0 4px;font-weight:600}.cfg .row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-@media(max-width:640px){.cfg .cr{grid-template-columns:1fr}}
 .wh2{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:6px}.wh2 .sub{margin:0}
 .wk td{line-height:1.3;min-width:92px;padding:6px 4px}.wk th{min-width:92px}.wk small{display:block;font-size:10.5px;color:var(--mu);font-weight:400}.wk .dl{display:block;font-size:10.5px;font-weight:600}
-.wk td:first-child,.wk th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:110px}
+.wk td:first-child,.wk th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:110px;box-shadow:1px 0 0 var(--bd)}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;width:100%;max-width:360px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
 .modal h2{margin:0 0 8px;font-size:16px}
 .modal p{margin:0 0 12px;font-size:12px;color:var(--mu);line-height:1.5}
 .modal input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--row);color:var(--tx);margin-bottom:10px}
 .modal .mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-.modal button{font:inherit;font-size:12px;padding:6px 14px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}
+.modal button{font:inherit;font-size:12px;padding:6px 14px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer;min-height:36px}
 .modal button.pri{background:var(--k1);font-weight:700}
 .bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;margin-top:10px;border-top:1px solid var(--bd)}
 .dupw{margin:6px 0 8px;padding:8px 12px;border:1px solid var(--dot);border-radius:8px;background:rgba(139,47,30,.08);color:var(--dot);font-size:12px;line-height:1.5;font-weight:600}
-.upw{max-height:240px;overflow-y:auto;margin-bottom:14px;border:1px solid var(--bd);border-radius:8px}
+.upw{max-height:240px;overflow:auto;-webkit-overflow-scrolling:touch;margin-bottom:14px;border:1px solid var(--bd);border-radius:8px}
 .upw table td,.upw table th{white-space:nowrap}
 .upw table td:nth-child(2){white-space:normal;word-break:break-word;text-align:left}
 .adm .sh{font-size:13px;font-weight:700;margin:12px 0 6px}
+@media(max-width:768px){
+ .wrap{padding:12px max(10px,env(safe-area-inset-right,0px)) 16px max(10px,env(safe-area-inset-left,0px))}
+ .topbar{gap:8px}
+ .tabs{width:100%}
+ .tabs button{flex:1 1 calc(50% - 4px);text-align:center;padding:8px 10px;line-height:1.25}
+ .topact{width:100%;justify-content:flex-end}
+ .top{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+ .lab{grid-column:1 / -1;flex-direction:row}
+ .lab button{flex:1;padding:8px 10px}
+ .f select,.f input{min-width:0;width:100%;min-height:36px;font-size:14px}
+ .f.f-date{grid-column:1 / -1}
+ .drng{width:100%}.drng input{min-width:0;width:100%}
+ .note{grid-column:1 / -1;min-width:0}
+ .card{padding:11px}
+ .cw{height:320px}.cw-ov{height:250px}
+ .wh2{align-items:stretch}.wh2 .f{width:100%}
+}
+@media(max-width:640px){
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}
+ .k2{grid-column:1 / -1;order:3}
+ .k .h{white-space:normal;font-size:11.5px;min-height:36px;padding:5px 6px}
+ .k .v{font-size:clamp(20px,6vw,26px)}
+ .k>.v{padding:10px 4px}
+ .cfg .cr{grid-template-columns:1fr;gap:6px}
+ .cfg .lb{padding:8px 12px}
+ .f select,.f input,.modal input{font-size:16px}
+ .adm input[type=file]{width:100%}
+ .adm .ar>button,.adm .ar>select,.bk>button{flex:1 1 auto}
+ .pb{min-width:110px}
+ table{font-size:11.5px}
+ th{padding:6px 4px;font-size:10.5px}
+ td{padding:5px 4px}
+ .wk td,.wk th{min-width:78px;padding:5px 3px}
+ .wk td:first-child,.wk th:first-child{min-width:92px}
+}
+@media(max-width:400px){
+ .tabs button{flex:1 1 100%;font-size:12px}
+ .topact button{flex:1}
+ .top{grid-template-columns:1fr}
+ .drng{flex-direction:column}
+ .kpis{grid-template-columns:1fr}
+ .k2{order:0}
+ .cw{height:270px}.cw-ov{height:220px}
+ .sub{font-size:14px}
+}
 </style></head><body><div class="wrap">
 <div class="topbar">
- <button id="btnRef" type="button">รีเฟรชข้อมูล</button>
- <button id="btnAdm" type="button">เข้าสู่ระบบผู้ดูแล</button>
+ <div class="tabs" role="tablist" aria-label="เลือกมุมมอง Dashboard">
+  <button id="tabDef" type="button" class="on" role="tab" aria-selected="true">กรณีพบแพทย์ในช่วงเวลานัด</button>
+  <button id="tabAll" type="button" role="tab" aria-selected="false">กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด</button>
+ </div>
+ <div class="topact">
+  <button id="btnRef" type="button">รีเฟรชข้อมูล</button>
+  <button id="btnAdm" type="button">เข้าสู่ระบบผู้ดูแล</button>
+ </div>
 </div>
-<h1>Dashboard ระยะเวลารอพบแพทย์ของผู้ป่วยนัดหมาย<br><span id="rng"></span></h1>
+<h1>Dashboard ระยะเวลารอพบแพทย์ของผู้ป่วยนัดหมาย<br><span id="rng"></span><br><span id="vtag" class="vtag" hidden>กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด</span></h1>
 <div class="top">
  <div class="lab"><button id="b1" class="on">มีแลป/X-RAY</button><button id="b2" class="on">ไม่มีแลป/X-RAY</button></div>
  <label class="f">โรงพยาบาล<input type="search" id="fhq" placeholder="พิมพ์ค้นหาโรงพยาบาล..." autocomplete="off"><select id="fh"></select></label>
@@ -89,9 +147,9 @@ tfoot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;backgrou
  <label class="f">รหัสคลินิก (lct)<input type="search" id="flq" placeholder="พิมพ์ค้นหารหัส/ชื่อ..." autocomplete="off"><select id="fl"></select></label>
  <label class="f">ปีที่รับบริการ<select id="fy"></select></label>
  <label class="f">เดือนที่รับบริการ<select id="fm"></select></label>
- <label class="f">วันที่รับบริการ<span style="display:flex;gap:6px"><input type="date" id="d1"><input type="date" id="d2"></span></label>
+ <label class="f f-date">วันที่รับบริการ<span class="drng"><input type="date" id="d1"><input type="date" id="d2"></span></label>
  <label class="f">สัปดาห์ (เสาร์-ศุกร์)<select id="fw"><option value="">ทั้งหมด</option></select></label>
- <div class="note"><b>กรณีผู้ป่วยนัดหมาย</b>* การคำนวณระยะเวลารอพบแพทย์เฉลี่ย ผู้ป่วยที่มีนัดหมายในช่วงเวลา 8.00-16.00 น. ต้องมาก่อนเวลานัดหมาย โดยนับตั้งแต่เวลาเริ่มต้นของช่วงเวลานัดหมายจนถึงเวลาพบแพทย์</div>
+ <div class="note" id="noteBox"><b>กรณีผู้ป่วยนัดหมาย</b>* การคำนวณระยะเวลารอพบแพทย์เฉลี่ย ผู้ป่วยที่มีนัดหมายในช่วงเวลา 8.00-16.00 น. ต้องมาก่อนเวลานัดหมาย โดยนับตั้งแต่เวลาเริ่มต้นของช่วงเวลานัดหมายจนถึงเวลาพบแพทย์</div>
 </div>
 <div class="st" id="st">กำลังโหลดข้อมูลจากฐานข้อมูล...</div>
 <p class="sub">ผู้ป่วยนัดหมายได้พบแพทย์ภายใน 1 ชั่วโมง</p>
@@ -105,7 +163,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;backgrou
 </div>
 <div class="card"><div class="cw"><canvas id="ch"></canvas></div></div></div>
 <div class="card" style="margin-top:14px"><p class="sub">จำนวนและร้อยละผู้ป่วยที่พบแพทย์ภายใน 1 ชม. จำแนกตามรูปแบบการนัด</p><div class="tw"><table><thead><tr><th>รูปแบบการนัด</th><th>จำนวนผู้รับบริการ (ครั้ง)</th><th>ร้อยละการนัด (%)</th><th>จำนวนผป.พบแพทย์ภายใน 1 ชม. (ครั้ง)</th><th>ร้อยละพบแพทย์ภายใน 1 ชม.</th></tr></thead><tbody id="ib"></tbody><tfoot id="if"></tfoot></table></div></div>
-<div class="card" style="margin-top:14px"><div class="wh2"><p class="sub" id="wt">เปรียบเทียบรายสัปดาห์</p><label class="f">เปรียบเทียบตาม<select id="wg"><option value="w">รายสัปดาห์</option><option value="m">รายเดือน</option><option value="y">รายปี</option></select></label></div><p class="wn" id="wn">อ่านแนวนอนเพื่อเทียบแต่ละรูปแบบการนัดระหว่างสัปดาห์ · ร้อยละคิดจากยอดรวมของสัปดาห์นั้น (แต่ละสัปดาห์รวมกันได้ 100%) · สีเข้ม = สัดส่วนสูงเมื่อเทียบกับสัปดาห์อื่นในแถวเดียวกัน · ▲ ▼ = เพิ่ม/ลดจากสัปดาห์ก่อนหน้า (จุดร้อยละ) · ตารางนี้แสดงทุกสัปดาห์ในช่วงวันที่ที่เลือก (ไม่ขึ้นกับตัวกรองสัปดาห์)</p><p class="wn" style="margin:2px 0 6px"><b>กราฟภาพรวม</b> (รวมทุกโรงพยาบาล ไม่แยกรายโรงพยาบาล) เปรียบเทียบจำนวนและร้อยละที่พบแพทย์ภายใน 1 ชม. ตามช่วงที่เลือกด้านบน</p><div class="cw" style="height:300px;position:relative;margin-bottom:12px"><canvas id="oc"></canvas></div><div class="tw wk"><table><thead id="wh"></thead><tbody id="wb"></tbody><tfoot id="wf"></tfoot></table></div></div>
+<div class="card" style="margin-top:14px"><div class="wh2"><p class="sub" id="wt">เปรียบเทียบรายสัปดาห์</p><label class="f">เปรียบเทียบตาม<select id="wg"><option value="w">รายสัปดาห์</option><option value="m">รายเดือน</option><option value="y">รายปี</option></select></label></div><p class="wn" id="wn">อ่านแนวนอนเพื่อเทียบแต่ละรูปแบบการนัดระหว่างสัปดาห์ · ร้อยละคิดจากยอดรวมของสัปดาห์นั้น (แต่ละสัปดาห์รวมกันได้ 100%) · สีเข้ม = สัดส่วนสูงเมื่อเทียบกับสัปดาห์อื่นในแถวเดียวกัน · ▲ ▼ = เพิ่ม/ลดจากสัปดาห์ก่อนหน้า (จุดร้อยละ) · ตารางนี้แสดงทุกสัปดาห์ในช่วงวันที่ที่เลือก (ไม่ขึ้นกับตัวกรองสัปดาห์)</p><p class="wn" style="margin:2px 0 6px"><b>กราฟภาพรวม</b> (รวมทุกโรงพยาบาล ไม่แยกรายโรงพยาบาล) เปรียบเทียบจำนวนและร้อยละที่พบแพทย์ภายใน 1 ชม. ตามช่วงที่เลือกด้านบน</p><div class="cw cw-ov"><canvas id="oc"></canvas></div><div class="tw wk"><table><thead id="wh"></thead><tbody id="wb"></tbody><tfoot id="wf"></tfoot></table></div></div>
 <div class="card adm" id="adm" hidden><p class="sub">จัดการข้อมูลในฐานข้อมูล</p>
 <div class="cfg"><p class="ch" style="margin-top:0">เงื่อนไขการตัดข้อมูล</p><p class="wn">รหัสคลินิกที่ตัดออกของแต่ละโรงพยาบาล (คั่นด้วยเว้นวรรค จุลภาค หรือขึ้นบรรทัดใหม่) และคำในชื่อคลินิกที่ตัดออกทุกโรงพยาบาล</p><div class="row2"><button id="cfgs" type="button">บันทึกเงื่อนไข</button><span class="wn" id="cfgm" style="margin:0"></span></div><div id="cfgh"></div><div class="row2"><button id="cfga" type="button">+ เพิ่มโรงพยาบาล</button></div><p class="ch">คำในชื่อคลินิกที่ตัดออก <span class="wn" style="margin:0;font-weight:400">(หนึ่งคำต่อบรรทัด ไม่สนตัวพิมพ์เล็กใหญ่และช่องว่าง)</span></p><textarea id="cfgw" rows="3"></textarea></div>
 <div class="ar md"><label><input type="radio" name="md" value="append" checked> เพิ่มข้อมูล (ข้อมูลเดิมที่เคยอัปโหลดไม่หาย)</label><label><input type="radio" name="md" value="replace"> แทนที่ทั้งหมด (ลบข้อมูลเดิมทั้งฐานข้อมูล)</label></div>
@@ -123,7 +181,7 @@ tfoot td{font-weight:700;border-top:2px solid var(--tx);border-bottom:0;backgrou
  <span class="wn" style="margin:0">รองรับไฟล์สำรองที่ส่งออกจากหน้านี้หรือจาก claude.ai</span>
 </div>
 </div>
-<div class="foot">ข้อมูลจากฐานข้อมูล MySQL ของ Dashboard · เฉพาะผู้ป่วยนัด 8.00-16.00 น. ที่มาก่อนเวลานัดและไม่ได้พบแพทย์ก่อนเวลานัด · พบแพทย์ภายใน 1 ชม. = เวลานัด-พบแพทย์ น้อยกว่า 60 นาที</div>
+<div class="foot" id="footNote">ข้อมูลจากฐานข้อมูล MySQL ของ Dashboard · เฉพาะผู้ป่วยนัด 8.00-16.00 น. ที่มาก่อนเวลานัดและไม่ได้พบแพทย์ก่อนเวลานัด · พบแพทย์ภายใน 1 ชม. = เวลานัด-พบแพทย์ น้อยกว่า 60 นาที</div>
 </div>
 
 <div class="modal-bg" id="loginDlg" hidden>
@@ -175,11 +233,16 @@ function parseRows(aoa){
  if(miss.length)return {error:'ไม่พบคอลัมน์: '+miss.join(', ')};
  const iH=H.indexOf('hpt_name'),iC=H.indexOf('lct_name'),iA=H.indexOf(dn),iG=H.indexOf('คลินิก_group'),iV=H.indexOf('ส่งตรวจ'),iD=H.indexOf('พบแพทย์'),iL=H.indexOf('lab_ส่งตรวจ'),iX=H.indexOf('x_ray_ส่งตรวจ'),iI=H.indexOf('ช่วงเวลานัดกี่นาที'),iS=H.indexOf('เวลานัด_เริ่ม'),iE=H.indexOf('เวลานัด_สิ้นสุด'),iW=H.indexOf('เวลานัด-พบแพทย์'),iB=H.indexOf('มาก่อนนัด/ในช่วงนัด/หลังนัด'),iK=H.indexOf('การได้พบแพทย์'),iLc=H.indexOf('lct');
  const has=v=>v!=null&&v!=='';
- const g={};let total=0,used=0,exc=0,dup=0;
+ const g={},gAll={};let total=0,used=0,usedAll=0,earlyCnt=0,exc=0,dup=0;
  const iHn=H.indexOf('hn'),iVn=H.indexOf('vn'),best=new Map();
  const wOf=r=>{let w=iW>=0&&has(r[iW])?parseFloat(r[iW]):NaN;if(!isFinite(w)){const a=toSerial(r[iA]),d=toSerial(r[iD]);w=(a!=null&&d!=null)?(d-a)*1440:Infinity}return w};
  const exOf=r=>(iLc>=0&&(EXC[shortName(r[iH])]||new Set()).has(String(r[iLc]==null?'':r[iLc]).trim()))||nameEx(String(r[iC]==null?'':r[iC]));
  if(iHn>=0&&iVn>=0)for(let i=hr+1;i<aoa.length;i++){const r=aoa[i];if(!r||!has(r[iH])||!has(r[iHn])||!has(r[iVn])||exOf(r))continue;const k=String(r[iHn]).trim()+'|'+String(r[iVn]).trim(),w=wOf(r),b=best.get(k);if(!b||w<b.w)best.set(k,{i,w})}
+ const addHist=(bag,k,date,h,c,lc,lab,iv,w)=>{
+  const o=bag[k]||(bag[k]={date,h,c,lc,lab,iv,hist:{}});
+  let m=Math.round(w);if(m===60&&w<60)m=59.9999;o.hist[m]=(o.hist[m]||0)+1;
+  const mf=Math.floor(w+1e-4);if(Math.round(m)!==mf){const dd=o.dl||(o.dl={});dd[m]=(dd[m]||0)-1;dd[mf]=(dd[mf]||0)+1}
+ };
  for(let i=hr+1;i<aoa.length;i++){
   const r=aoa[i];if(!r||!has(r[iH]))continue;total++;
   if((iLc>=0&&(EXC[shortName(r[iH])]||new Set()).has(String(r[iLc]==null?'':r[iLc]).trim()))||nameEx(String(r[iC]==null?'':r[iC]))){exc++;continue}
@@ -189,7 +252,7 @@ function parseRows(aoa){
   let w=iW>=0&&has(r[iW])?parseFloat(r[iW]):NaN;
   if(!isFinite(w))w=(dr-ap)*1440;
   const sv=iK>=0&&has(r[iK])?String(r[iK]).trim():null;
-  if(sv!==null?sv==='ได้ตรวจก่อนนัด':dr<ap)continue;
+  const isEarly=(sv!==null?sv==='ได้ตรวจก่อนนัด':dr<ap);
   const eb=iB>=0&&has(r[iB])?String(r[iB]).trim():null;
   if(eb!==null){if(eb!=='มาก่อนนัด')continue}else{const vi=toSerial(r[iV]);if(vi!=null&&!(vi<ap))continue}
   const tod=ap-Math.floor(ap+1e-9);
@@ -200,23 +263,25 @@ function parseRows(aoa){
   if(iv==null&&iS>=0&&iE>=0){const s=hhmmss(r[iS]),e=hhmmss(r[iE]);if(s!=null&&e!=null)iv=Math.max(0,Math.round(e-s))}
   const lc=iLc>=0&&has(r[iLc])?String(r[iLc]).trim():'';
   const k=date+'|'+h+'|'+c+'|'+lc+'|'+lab+'|'+iv;
-  const o=g[k]||(g[k]={date,h,c,lc,lab,iv,hist:{}});
-  let m=Math.round(w);if(m===60&&w<60)m=59.9999;o.hist[m]=(o.hist[m]||0)+1;used++;
-  const mf=Math.floor(w+1e-4);if(Math.round(m)!==mf){const dd=o.dl||(o.dl={});dd[m]=(dd[m]||0)-1;dd[mf]=(dd[mf]||0)+1}
+  addHist(gAll,k,date,h,c,lc,lab,iv,w);usedAll++;
+  if(isEarly){earlyCnt++}else{addHist(g,k,date,h,c,lc,lab,iv,w);used++}
  }
- const docs={};
- for(const o of Object.values(g)){
-  const d=docs[o.date]||(docs[o.date]={date:o.date,n:0,rows:[]});
-  d.rows.push([o.h,o.c,o.lab,o.iv,Object.keys(o.hist).map(Number).sort((a,b)=>a-b).map(m=>[m,o.hist[m]]),o.dl?Object.entries(o.dl).filter(e=>e[1]).map(([k,x])=>[+k,x]):0,o.lc]);
-  d.n+=Object.values(o.hist).reduce((a,b)=>a+b,0);
- }
- return {docs,total,used,exc,dup,noLct:iLc<0,noDup:(iHn<0||iVn<0)};
+ const packDocs=bag=>{
+  const out={};
+  for(const o of Object.values(bag)){
+   const d=out[o.date]||(out[o.date]={date:o.date,n:0,rows:[]});
+   d.rows.push([o.h,o.c,o.lab,o.iv,Object.keys(o.hist).map(Number).sort((a,b)=>a-b).map(m=>[m,o.hist[m]]),o.dl?Object.entries(o.dl).filter(e=>e[1]).map(([k,x])=>[+k,x]):0,o.lc]);
+   d.n+=Object.values(o.hist).reduce((a,b)=>a+b,0);
+  }
+  return out;
+ };
+ return {docs:packDocs(g),docsAll:packDocs(gAll),total,used,usedAll,earlyCnt,exc,dup,noLct:iLc<0,noDup:(iHn<0||iVn<0)};
 }
 
 const $=i=>document.getElementById(i);
 const nf=new Intl.NumberFormat('en-US');
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let ROWS=[],docs={},uploads=[],lastMeta=null,lab=[true,true],chart,touched=false,DBH=null,isAdmin=false,pending=null,fileBuf=null,fileText=null,isCsv=false;
+let ROWS=[],docs={},docsDef={},docsAll={},viewMode=(new URLSearchParams(location.search).get('mode')==='all'?'all':'default'),uploads=[],lastMeta=null,lab=[true,true],chart,touched=false,DBH=null,isAdmin=false,pending=null,pendingAll=null,fileBuf=null,fileText=null,isCsv=false;
 let CFGW=['bkkwellness','telemed'];
 const norm=s=>String(s==null?'':s).toLowerCase().trim(),nameEx=s=>{const t=String(s==null?'':s).toLowerCase().replace(/\s+/g,'');return CFGW.some(w=>w&&t.includes(w))};
 const fill=(id,vals,keep)=>{const el=$(id);el.innerHTML='<option value="">ทั้งหมด</option>'+vals.map(x=>`<option>${x}</option>`).join('');el.value=vals.includes(keep)?keep:''};
@@ -327,9 +392,46 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 const setSt=(m,e)=>{$('st').textContent=m;$('st').classList.toggle('err',!!e)};
 const updateStatus=()=>{
  const ds=Object.keys(docs).sort();
+ if(viewMode==='all'){
+  if(ds.length){
+   const miss=Object.keys(docsDef).filter(d=>!docsAll[d]).length;
+   setSt(`กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด · ข้อมูลในฐานข้อมูล ${ds.length} วัน (${ds[0]} ถึง ${ds[ds.length-1]})`+(miss?` · (ยังมี ${miss} วันที่อัปโหลดก่อนเพิ่มมุมมองนี้ — อัปโหลดไฟล์ Excel ซ้ำ 1 ครั้งเพื่อเติมให้ครบ)`:''));
+  }else if(Object.keys(docsDef).length){
+   setSt('ยังไม่มีข้อมูลชุด "กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด" — ผู้ดูแลอัปโหลดไฟล์ Excel ช่วงเดิมซ้ำ 1 ครั้งเพื่อสร้างข้อมูลชุดนี้ (ข้อมูลหน้าเดิมไม่หาย)',true);
+  }else{
+   setSt('ยังไม่มีข้อมูลในฐานข้อมูล (เข้าสู่ระบบผู้ดูแลเพื่ออัปโหลดไฟล์ Excel/CSV)');
+  }
+  return;
+ }
  setSt(ds.length?`ข้อมูลในฐานข้อมูล ${ds.length} วัน (${ds[0]} ถึง ${ds[ds.length-1]})`:'ยังไม่มีข้อมูลในฐานข้อมูล (เข้าสู่ระบบผู้ดูแลเพื่ออัปโหลดไฟล์ Excel/CSV)');
 };
-render();
+function applyViewMode(mode,syncUrl){
+ viewMode=(mode==='all'?'all':'default');
+ docs=(viewMode==='all'?docsAll:docsDef);
+ $('tabDef').classList.toggle('on',viewMode==='default');
+ $('tabDef').setAttribute('aria-selected',String(viewMode==='default'));
+ $('tabAll').classList.toggle('on',viewMode==='all');
+ $('tabAll').setAttribute('aria-selected',String(viewMode==='all'));
+ $('vtag').hidden=(viewMode!=='all');
+ if(viewMode==='all'){
+  $('noteBox').innerHTML='<b>กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด</b>* ผู้ป่วยที่มีนัดหมายในช่วงเวลา 8.00-16.00 น. ที่มาก่อนเวลานัดหมาย โดยนับรวมผู้ป่วยที่ได้พบแพทย์ก่อนเวลานัด (ค่าติดลบ) ทั้งในตัวเศษ (&lt; 60 นาที) และตัวหาร (ทุกค่าบวกและลบ)';
+  $('footNote').textContent='ข้อมูลจากฐานข้อมูล MySQL ของ Dashboard · กรณีพบแพทย์ในช่วงเวลานัด+ก่อนเวลานัด (8.00-16.00 น. ที่มาก่อนเวลานัด) · พบแพทย์ภายใน 1 ชม. = เวลานัด-พบแพทย์ น้อยกว่า 60 นาที (รวมค่าติดลบ)';
+ }else{
+  $('noteBox').innerHTML='<b>กรณีผู้ป่วยนัดหมาย</b>* การคำนวณระยะเวลารอพบแพทย์เฉลี่ย ผู้ป่วยที่มีนัดหมายในช่วงเวลา 8.00-16.00 น. ต้องมาก่อนเวลานัดหมาย โดยนับตั้งแต่เวลาเริ่มต้นของช่วงเวลานัดหมายจนถึงเวลาพบแพทย์';
+  $('footNote').textContent='ข้อมูลจากฐานข้อมูล MySQL ของ Dashboard · เฉพาะผู้ป่วยนัด 8.00-16.00 น. ที่มาก่อนเวลานัดและไม่ได้พบแพทย์ก่อนเวลานัด · พบแพทย์ภายใน 1 ชม. = เวลานัด-พบแพทย์ น้อยกว่า 60 นาที';
+ }
+ if(syncUrl){
+  try{
+   const u=new URL(location.href);
+   if(viewMode==='all')u.searchParams.set('mode','all');else u.searchParams.delete('mode');
+   history.replaceState(null,'',u.pathname+(u.search?u.search:'')+u.hash);
+  }catch{}
+ }
+ touched=false;rebuild();render();updateStatus();
+}
+$('tabDef').onclick=()=>applyViewMode('default',true);
+$('tabAll').onclick=()=>applyViewMode('all',true);
+applyViewMode(viewMode,false);
 
 /* ---- MySQL API adapter ---- */
 const TOK_KEY='opd_dash_admin_tok';
@@ -363,13 +465,23 @@ const apiDB={
  async saveConfig(payload){
   return apiReq('api/config.php?_method=PUT',{method:'POST',body:JSON.stringify(payload)});
  },
- async saveDaily(date,doc){
-  await apiReq('api/daily.php?_method=PUT',{method:'POST',body:JSON.stringify(doc)});
-  docs[date]=doc;
+ async saveDaily(date,doc,scope){
+  const q=scope==='all'?'scope=all&_method=PUT':'_method=PUT';
+  await apiReq('api/daily.php?'+q,{method:'POST',body:JSON.stringify(doc)});
+  if(scope==='all')docsAll[date]=doc;else docsDef[date]=doc;
  },
- async deleteDaily(date){
-  await apiReq('api/daily.php?_method=DELETE&date='+encodeURIComponent(date),{method:'POST'});
-  delete docs[date];
+ async deleteDaily(date,scope){
+  if(scope==='default'||scope==='all'){
+   const q=(scope==='all'?'scope=all&':'')+'_method=DELETE&date='+encodeURIComponent(date);
+   await apiReq('api/daily.php?'+q,{method:'POST'});
+   if(scope==='all')delete docsAll[date];else delete docsDef[date];
+   return;
+  }
+  await Promise.all([
+   apiReq('api/daily.php?_method=DELETE&date='+encodeURIComponent(date),{method:'POST'}),
+   apiReq('api/daily.php?scope=all&_method=DELETE&date='+encodeURIComponent(date),{method:'POST'})
+  ]);
+  delete docsDef[date];delete docsAll[date];
  },
  async getUploads(){
   const r=await apiReq('api/uploads.php');
@@ -420,15 +532,18 @@ async function loadDatabase(){
  setSt('กำลังโหลดข้อมูลจากฐานข้อมูล MySQL...');
  $('btnRef').disabled=true;
  try{
-  const [authRes,cfgRes,dailyRes]=await Promise.all([
+  const [authRes,cfgRes,dailyRes,dailyAllRes]=await Promise.all([
    apiReq('api/auth.php').catch(()=>({authenticated:false})),
    apiReq('api/config.php'),
-   apiReq('api/daily.php')
+   apiReq('api/daily.php'),
+   apiReq('api/daily.php?scope=all').catch(()=>({docs:{}}))
   ]);
   DBH=apiDB;
   setAdminState(!!(authRes&&authRes.authenticated));
   if(cfgRes&&cfgRes.exclusions)applyCfg(cfgRes.exclusions);
-  docs=(dailyRes&&dailyRes.docs)||{};
+  docsDef=(dailyRes&&dailyRes.docs)||{};
+  docsAll=(dailyAllRes&&dailyAllRes.docs)||{};
+  docs=(viewMode==='all'?docsAll:docsDef);
   rebuild();render();
   updateStatus();
   if(isAdmin)await loadUploads();
@@ -515,7 +630,7 @@ renderCfg();
 const pv=(m,e)=>{$('pv').textContent=m;$('pv').classList.toggle('err',!!e)};
 const tick=()=>new Promise(r=>setTimeout(r,30));
 $('fi').onchange=async()=>{
- const f=$('fi').files[0];pending=null;lastMeta=null;$('bc').hidden=true;$('bp').hidden=true;$('fs').hidden=true;checkDupFile(f);if(!f)return;
+ const f=$('fi').files[0];pending=null;pendingAll=null;lastMeta=null;$('bc').hidden=true;$('bp').hidden=true;$('fs').hidden=true;checkDupFile(f);if(!f)return;
  lastMeta={file_name:f.name,file_size:f.size||0,sheet_name:'',total_rows:0,used_rows:0};
  isCsv=/\.csv$/i.test(f.name);
  if(isCsv){try{fileText=await f.text();$('bp').hidden=false;$('bp').click()}catch(e){pv('อ่านไฟล์ไม่สำเร็จ: '+e.message,true)}return}
@@ -529,61 +644,75 @@ $('fi').onchange=async()=>{
  }catch(e){pv('อ่านไฟล์ไม่สำเร็จ: '+e.message,true)}
 };
 $('bp').onclick=async()=>{
- $('bc').hidden=true;pending=null;pv('กำลังอ่านและคำนวณข้อมูล (ไฟล์ใหญ่อาจใช้เวลาสักครู่)...');await tick();
+ $('bc').hidden=true;pending=null;pendingAll=null;pv('กำลังอ่านและคำนวณข้อมูล (ไฟล์ใหญ่อาจใช้เวลาสักครู่)...');await tick();
  try{
   const wb=isCsv?XLSX.read(fileText,{type:'string',raw:true}):XLSX.read(fileBuf,{type:'array',sheets:$('fs').value,cellDates:false,cellFormula:false,cellStyles:false});
   const ws=wb.Sheets[isCsv?wb.SheetNames[0]:$('fs').value];
   const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
   const r=parseRows(aoa);
   if(r.error){pv(r.error,true);return}
-  const ds=Object.keys(r.docs).sort();
-  if(!ds.length){pv('ไม่พบข้อมูลที่ผ่านเงื่อนไข (นัด 8.00-16.00 น. มาก่อนนัด และไม่ได้พบแพทย์ก่อนนัด)',true);return}
-  pending=r.docs;
+  const ds=[...new Set([...Object.keys(r.docs),...Object.keys(r.docsAll)])].sort();
+  if(!ds.length){pv('ไม่พบข้อมูลที่ผ่านเงื่อนไข (นัด 8.00-16.00 น. และมาก่อนนัด)',true);return}
+  pending=r.docs;pendingAll=r.docsAll;
   if(lastMeta){lastMeta.sheet_name=isCsv?'':$('fs').value;lastMeta.total_rows=r.total||0;lastMeta.used_rows=r.used||0}
-  baseMsg=`อ่านได้ ${nf.format(r.total)} แถว ผ่านเงื่อนไข ${nf.format(r.used)} ราย ใน ${ds.length} วัน (${ds[0]} ถึง ${ds[ds.length-1]})${r.exc?` · ตัดตามเงื่อนไขการตัดข้อมูล (รหัสคลินิก/คำในชื่อคลินิก) ออก ${nf.format(r.exc)} แถว`:''}${r.dup?` · ตัดข้อมูลซ้ำ HN+VN ${nf.format(r.dup)} แถว`:''}${r.noDup?' · ไม่พบคอลัมน์ hn/vn จึงไม่ตัดข้อมูลซ้ำ':''}${r.noLct?' · ไม่พบคอลัมน์ lct จึงตัดตามรหัสคลินิกไม่ได้ (ตัดเฉพาะตามคำในชื่อคลินิก)':''}`;
+  baseMsg=`อ่านได้ ${nf.format(r.total)} แถว · หน้าเดิม (ไม่รวมติดลบ) ${nf.format(r.used)} ราย · หน้าใหม่ (รวมติดลบ) ${nf.format(r.usedAll)} ราย (+พบแพทย์ก่อนนัด ${nf.format(r.earlyCnt)} ราย) ใน ${ds.length} วัน (${ds[0]} ถึง ${ds[ds.length-1]})${r.exc?` · ตัดตามเงื่อนไขการตัดข้อมูล ออก ${nf.format(r.exc)} แถว`:''}${r.dup?` · ตัดข้อมูลซ้ำ HN+VN ${nf.format(r.dup)} แถว`:''}${r.noDup?' · ไม่พบคอลัมน์ hn/vn จึงไม่ตัดข้อมูลซ้ำ':''}${r.noLct?' · ไม่พบคอลัมน์ lct จึงตัดตามรหัสคลินิกไม่ได้':''}`;
   summ();$('bc').hidden=false;
  }catch(e){pv('ประมวลผลไม่สำเร็จ: '+e.message,true)}
 };
 let baseMsg='',arm=false,armT=null;
 const modeVal=()=>document.querySelector('input[name="md"]:checked').value;
 function summ(){
- if(!pending)return;
- const ds=Object.keys(pending).sort(),ex=Object.keys(docs);let s=baseMsg+' · ';
- if(modeVal()==='replace'){s+=`โหมดแทนที่ทั้งหมด: จะลบข้อมูลเดิมในฐานข้อมูลทั้งหมด ${ex.length} วัน แล้วใส่ข้อมูลใหม่ ${ds.length} วัน`;$('bc').textContent='แทนที่ฐานข้อมูลทั้งหมด'}
- else{const ov=ds.filter(d=>docs[d]);s+=`โหมดเพิ่มข้อมูล: เพิ่มวันใหม่ ${ds.length-ov.length} วัน`+(ov.length?` และอัปเดตวันที่มีอยู่แล้ว ${ov.length} วัน (${ov.slice(0,4).join(', ')}${ov.length>4?' ...':''}) ด้วยข้อมูลจากไฟล์นี้`:'')+` · วันอื่นในฐานข้อมูลคงเดิม ${ex.length-ov.length} วัน`;$('bc').textContent='บันทึก (เพิ่มข้อมูล)'}
+ if(!pending&&!pendingAll)return;
+ const ds=[...new Set([...Object.keys(pending||{}),...Object.keys(pendingAll||{})])].sort();
+ const ex=[...new Set([...Object.keys(docsDef),...Object.keys(docsAll)])];
+ let s=baseMsg+' · ';
+ if(modeVal()==='replace'){s+=`โหมดแทนที่ทั้งหมด: จะลบข้อมูลเดิมทั้ง 2 มุมมอง ${ex.length} วัน แล้วใส่ข้อมูลใหม่ ${ds.length} วัน`;$('bc').textContent='แทนที่ฐานข้อมูลทั้งหมด'}
+ else{const ov=ds.filter(d=>docsDef[d]||docsAll[d]);s+=`โหมดเพิ่มข้อมูล: เพิ่มวันใหม่ ${ds.length-ov.length} วัน`+(ov.length?` และอัปเดตวันที่มีอยู่แล้ว ${ov.length} วัน (${ov.slice(0,4).join(', ')}${ov.length>4?' ...':''}) ทั้ง 2 มุมมอง`:'')+` · วันอื่นคงเดิม ${ex.length-ov.length} วัน`;$('bc').textContent='บันทึกทั้ง 2 มุมมอง (เพิ่มข้อมูล)'}
  pv(s);
 }
 document.querySelectorAll('input[name="md"]').forEach(x=>x.onchange=()=>{arm=false;clearTimeout(armT);summ()});
 $('bc').onclick=async()=>{
- if(!pending||!DBH)return;
+ if((!pending&&!pendingAll)||!DBH)return;
  const rep=modeVal()==='replace';
- if(rep&&!arm){arm=true;$('bc').textContent=`กดอีกครั้งเพื่อยืนยัน: ลบข้อมูลเดิม ${Object.keys(docs).length} วัน`;armT=setTimeout(()=>{arm=false;summ()},6000);return}
+ const allEx=[...new Set([...Object.keys(docsDef),...Object.keys(docsAll)])];
+ if(rep&&!arm){arm=true;$('bc').textContent=`กดอีกครั้งเพื่อยืนยัน: ลบข้อมูลเดิม ${allEx.length} วัน`;armT=setTimeout(()=>{arm=false;summ()},6000);return}
  arm=false;clearTimeout(armT);$('bc').disabled=true;
  try{
-  const ds=Object.keys(pending).sort(),enc=new TextEncoder();
-  for(const d of ds)if(enc.encode(JSON.stringify(pending[d])).length>3000000)throw new Error('ข้อมูลวันที่ '+d+' ใหญ่เกินกำหนด (เกิน 3 MB)');
+  const dsDef=Object.keys(pending||{}).sort(),dsAll=Object.keys(pendingAll||{}).sort(),dsUnion=[...new Set([...dsDef,...dsAll])].sort(),enc=new TextEncoder();
+  for(const d of dsDef)if(enc.encode(JSON.stringify(pending[d])).length>3000000)throw new Error('ข้อมูลวันที่ '+d+' (หน้าเดิม) ใหญ่เกินกำหนด (เกิน 3 MB)');
+  for(const d of dsAll)if(enc.encode(JSON.stringify(pendingAll[d])).length>3000000)throw new Error('ข้อมูลวันที่ '+d+' (หน้าใหม่) ใหญ่เกินกำหนด (เกิน 3 MB)');
   let i=0;
-  for(const d of ds){pv(`กำลังบันทึก ${++i}/${ds.length} (${d})...`);await DBH.saveDaily(d,pending[d])}
+  for(const d of dsUnion){
+   pv(`กำลังบันทึกทั้ง 2 มุมมอง ${++i}/${dsUnion.length} (${d})...`);
+   if(pending&&pending[d])await DBH.saveDaily(d,pending[d],'default');
+   if(pendingAll&&pendingAll[d])await DBH.saveDaily(d,pendingAll[d],'all');
+  }
   let del=0;
-  if(rep){const old=Object.keys(docs).filter(d=>!pending[d]);for(const d of old){pv(`กำลังลบข้อมูลเดิม ${++del}/${old.length} (${d})...`);await DBH.deleteDaily(d)}}
+  if(rep){
+   const oldDef=Object.keys(docsDef).filter(d=>!(pending&&pending[d]));
+   for(const d of oldDef){pv(`กำลังลบข้อมูลเดิม ${++del} (${d})...`);await DBH.deleteDaily(d,'default')}
+   const oldAll=Object.keys(docsAll).filter(d=>!(pendingAll&&pendingAll[d]));
+   for(const d of oldAll){pv(`กำลังลบข้อมูลเดิม (รวมติดลบ) (${d})...`);await DBH.deleteDaily(d,'all')}
+  }
   try{
-   const usedSum=ds.reduce((t,d)=>t+(Number(pending[d].n)||0),0);
+   const usedSum=dsDef.reduce((t,d)=>t+(Number(pending[d].n)||0),0);
    await DBH.logUpload({
     file_name:(lastMeta&&lastMeta.file_name)||'unknown',
     file_size:(lastMeta&&lastMeta.file_size)||0,
     sheet_name:(lastMeta&&lastMeta.sheet_name)||'',
     mode:rep?'replace':'append',
-    date_from:ds[0]||null,
-    date_to:ds[ds.length-1]||null,
-    days_count:ds.length,
+    date_from:dsUnion[0]||null,
+    date_to:dsUnion[dsUnion.length-1]||null,
+    days_count:dsUnion.length,
     total_rows:(lastMeta&&lastMeta.total_rows)||usedSum,
     used_rows:(lastMeta&&lastMeta.used_rows)||usedSum
    });
    await loadUploads();
   }catch{}
+  docs=(viewMode==='all'?docsAll:docsDef);
   touched=false;rebuild();render();updateStatus();
   $('dupWarn').hidden=true;
-  pv(`บันทึกแล้ว ${ds.length} วัน`+(rep?` (ลบข้อมูลเดิมที่ไม่อยู่ในไฟล์ใหม่ ${del} วัน)`:'')+' Dashboard อัปเดตแล้ว');pending=null;$('bc').hidden=true;
+  pv(`บันทึกแล้ว ${dsUnion.length} วัน (อัปเดตครบทั้ง 2 มุมมอง)`+(rep?` · ลบข้อมูลเดิม ${del} วัน`:'')+' Dashboard อัปเดตแล้ว');pending=null;pendingAll=null;$('bc').hidden=true;
  }catch(e){pv('บันทึกไม่สำเร็จ: '+(e.message||e.code||e),true)}
  $('bc').disabled=false;
 };
@@ -605,7 +734,7 @@ $('ul').onclick=async e=>{
 /* ---- JSON Backup & Restore ---- */
 $('bexp').onclick=()=>{
  const hosp={};for(const k of Object.keys(EXC))hosp[k]=[...EXC[k]];
- const backup={exportedAt:new Date().toISOString(),config:{exclusions:{hosp,words:CFGRAW}},daily:docs};
+ const backup={exportedAt:new Date().toISOString(),config:{exclusions:{hosp,words:CFGRAW}},daily:docsDef,dailyAll:docsAll};
  const blob=new Blob([JSON.stringify(backup)],{type:'application/json'});
  const a=document.createElement('a');
  a.href=URL.createObjectURL(blob);
@@ -621,10 +750,12 @@ $('fimp').onchange=async()=>{
   pv('กำลังอ่านไฟล์สำรอง JSON...');await tick();
   const data=JSON.parse(await f.text());
   const dailyMap=data.daily||(data.docs)||null;
+  const dailyAllMap=data.dailyAll&&typeof data.dailyAll==='object'?data.dailyAll:null;
   const exCfg=(data.config&&data.config.exclusions)||data.exclusions||null;
   if(!dailyMap||typeof dailyMap!=='object')throw new Error('ไม่พบข้อมูล daily ในไฟล์ JSON');
   const ds=Object.keys(dailyMap).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
-  if(!ds.length)throw new Error('ไม่พบข้อมูลรายวันในไฟล์ JSON');
+  const dsAll=dailyAllMap?Object.keys(dailyAllMap).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort():[];
+  if(!ds.length&&!dsAll.length)throw new Error('ไม่พบข้อมูลรายวันในไฟล์ JSON');
   const rep=modeVal()==='replace';
   if(exCfg){
    pv('กำลังนำเข้าเงื่อนไขการตัดข้อมูล...');
@@ -633,14 +764,24 @@ $('fimp').onchange=async()=>{
   }
   let i=0;
   for(const d of ds){
-   pv(`กำลังนำเข้าข้อมูลสำรอง ${++i}/${ds.length} (${d})...`);
+   pv(`กำลังนำเข้าข้อมูลสำรอง (หน้าเดิม) ${++i}/${ds.length} (${d})...`);
    const item=dailyMap[d];
-   await DBH.saveDaily(d,{date:d,n:Number(item.n)||0,rows:Array.isArray(item.rows)?item.rows:[]});
+   await DBH.saveDaily(d,{date:d,n:Number(item.n)||0,rows:Array.isArray(item.rows)?item.rows:[]},'default');
+  }
+  let j=0;
+  for(const d of dsAll){
+   pv(`กำลังนำเข้าข้อมูลสำรอง (หน้าใหม่รวมติดลบ) ${++j}/${dsAll.length} (${d})...`);
+   const item=dailyAllMap[d];
+   await DBH.saveDaily(d,{date:d,n:Number(item.n)||0,rows:Array.isArray(item.rows)?item.rows:[]},'all');
   }
   let del=0;
   if(rep){
-   const old=Object.keys(docs).filter(d=>!dailyMap[d]);
-   for(const d of old){pv(`กำลังลบข้อมูลเดิม ${++del}/${old.length} (${d})...`);await DBH.deleteDaily(d)}
+   const old=Object.keys(docsDef).filter(d=>!dailyMap[d]);
+   for(const d of old){pv(`กำลังลบข้อมูลเดิม ${++del}/${old.length} (${d})...`);await DBH.deleteDaily(d,'default')}
+   if(dailyAllMap){
+    const oldAll=Object.keys(docsAll).filter(d=>!dailyAllMap[d]);
+    for(const d of oldAll){await DBH.deleteDaily(d,'all')}
+   }
   }
   try{
    const usedSum=ds.reduce((t,d)=>t+(Number(dailyMap[d]&&dailyMap[d].n)||0),0);
@@ -649,16 +790,17 @@ $('fimp').onchange=async()=>{
     file_size:f.size||0,
     sheet_name:'JSON',
     mode:rep?'json-replace':'json-append',
-    date_from:ds[0]||null,
-    date_to:ds[ds.length-1]||null,
-    days_count:ds.length,
+    date_from:ds[0]||dsAll[0]||null,
+    date_to:ds[ds.length-1]||dsAll[dsAll.length-1]||null,
+    days_count:Math.max(ds.length,dsAll.length),
     total_rows:usedSum,
     used_rows:usedSum
    });
    await loadUploads();
   }catch{}
+  docs=(viewMode==='all'?docsAll:docsDef);
   touched=false;rebuild();render();updateStatus();
-  pv(`นำเข้าไฟล์สำรองเรียบร้อย ${ds.length} วัน`+(rep?` (ลบข้อมูลเดิม ${del} วัน)`:''));
+  pv(`นำเข้าไฟล์สำรองเรียบร้อย ${ds.length} วัน`+(dsAll.length?` (รวมหน้าใหม่ ${dsAll.length} วัน)`:'')+(rep?` · ลบข้อมูลเดิม ${del} วัน`:''));
  }catch(e){
   pv('นำเข้าไฟล์สำรองไม่สำเร็จ: '+(e&&e.message||e),true);
  }

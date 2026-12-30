@@ -29,11 +29,12 @@ cp config.example.php config.php
 
 ### 3. สร้างฐานข้อมูล MySQL
 - สร้างฐานข้อมูลชื่อ `opd_dashboard` (Collation: `utf8mb4_unicode_ci`)
-- Import ไฟล์ `schema.sql` *(หรือปล่อยเป็นฐานข้อมูลเปล่าไว้ ระบบจะสร้าง 3 ตารางให้อัตโนมัติตอนเรียก API ครั้งแรก: `dashboard_daily`, `dashboard_config`, `dashboard_uploads`)*
+- Import ไฟล์ `schema.sql` *(หรือปล่อยเป็นฐานข้อมูลเปล่าไว้ ระบบจะสร้าง 4 ตารางให้อัตโนมัติตอนเรียก API ครั้งแรก: `dashboard_daily`, `dashboard_daily_all`, `dashboard_config`, `dashboard_uploads`)*
 
 ### 4. ทดสอบการใช้งาน
 - เช็คสถานะการเชื่อมต่อ MySQL: `<URL-เว็บ>/api/health.php` (ต้องขึ้น `"ok": true, "db": "connected"`)
-- เปิดหน้า Dashboard: `<URL-เว็บ>/`
+- เปิดหน้า Dashboard (ไม่รวมพบแพทย์ก่อนเวลานัด — เดิม): `<URL-เว็บ>/`
+- เปิดหน้า Dashboard (รวมพบแพทย์ก่อนเวลานัด / ค่าติดลบ): `<URL-เว็บ>/?mode=all` *(หรือกดปุ่มสลับด้านบนได้เลยโดยไม่ต้องล็อกอิน)*
 - กดปุ่ม **เข้าสู่ระบบผู้ดูแล** มุมขวาบนเพื่ออัปโหลดไฟล์ Excel/CSV, แก้เงื่อนไขตัดรหัสคลินิก, ดูประวัติการอัปโหลด หรือสำรอง/นำเข้า JSON
 
 ## การอัปเดตโค้ดในอนาคต
